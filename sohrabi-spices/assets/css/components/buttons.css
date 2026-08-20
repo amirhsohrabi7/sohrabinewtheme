@@ -1,0 +1,259 @@
+/**
+ * Component CSS - Buttons
+ *
+ * @package Sohrabi_Spices
+ * @since 1.0.0
+ */
+
+/* ===================================
+   Button Base Styles
+   =================================== */
+
+.button,
+button,
+input[type="button"],
+input[type="submit"],
+input[type="reset"] {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--spacing-2);
+    padding: var(--spacing-3) var(--spacing-6);
+    font-family: inherit;
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-semibold);
+    line-height: var(--line-height-normal);
+    text-align: center;
+    text-decoration: none;
+    border: 2px solid transparent;
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    transition: all var(--transition-fast);
+    white-space: nowrap;
+    vertical-align: middle;
+    -webkit-user-select: none;
+    user-select: none;
+}
+
+/* Primary Button */
+.button-primary,
+button.primary,
+input[type="submit"].primary {
+    color: #ffffff;
+    background-color: var(--color-primary);
+    border-color: var(--color-primary);
+}
+
+.button-primary:hover,
+button.primary:hover,
+input[type="submit"].primary:hover {
+    color: #ffffff;
+    background-color: var(--color-primary-hover);
+    border-color: var(--color-primary-hover);
+}
+
+.button-primary:focus-visible,
+button.primary:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+}
+
+/* Secondary Button */
+.button-secondary {
+    color: var(--color-text);
+    background-color: transparent;
+    border-color: var(--color-border);
+}
+
+.button-secondary:hover {
+    color: var(--color-primary);
+    background-color: var(--color-surface-muted);
+    border-color: var(--color-primary);
+}
+
+/* Outline Button */
+.button-outline {
+    color: var(--color-primary);
+    background-color: transparent;
+    border-color: var(--color-primary);
+}
+
+.button-outline:hover {
+    color: #ffffff;
+    background-color: var(--color-primary);
+}
+
+/* Ghost Button */
+.button-ghost {
+    color: var(--color-text);
+    background-color: transparent;
+    border-color: transparent;
+}
+
+.button-ghost:hover {
+    color: var(--color-primary);
+    background-color: var(--color-surface-muted);
+}
+
+/* Danger Button */
+.button-danger {
+    color: #ffffff;
+    background-color: var(--color-error);
+    border-color: var(--color-error);
+}
+
+.button-danger:hover {
+    color: #ffffff;
+    background-color: #b71c1c;
+    border-color: #b71c1c;
+}
+
+/* Success Button */
+.button-success {
+    color: #ffffff;
+    background-color: var(--color-success);
+    border-color: var(--color-success);
+}
+
+.button-success:hover {
+    color: #ffffff;
+    background-color: #1b5e20;
+    border-color: #1b5e20;
+}
+
+/* Disabled State */
+.button:disabled,
+button:disabled,
+input[type="button"]:disabled,
+input[type="submit"]:disabled,
+input[type="reset"]:disabled,
+.button.disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    pointer-events: none;
+}
+
+/* Loading State */
+.button.is-loading {
+    position: relative;
+    color: transparent !important;
+    pointer-events: none;
+}
+
+.button.is-loading::after {
+    content: "";
+    position: absolute;
+    width: 16px;
+    height: 16px;
+    border: 2px solid currentColor;
+    border-right-color: transparent;
+    border-radius: 50%;
+    animation: spin 0.75s linear infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* Button Sizes */
+.button-small {
+    padding: var(--spacing-2) var(--spacing-4);
+    font-size: var(--font-size-xs);
+}
+
+.button-large {
+    padding: var(--spacing-4) var(--spacing-8);
+    font-size: var(--font-size-base);
+}
+
+.button-full-width {
+    width: 100%;
+}
+
+/* Button Group */
+.button-group {
+    display: flex;
+    gap: var(--spacing-3);
+    flex-wrap: wrap;
+}
+
+/* Icon Button */
+.button-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    border-radius: var(--radius-pill);
+}
+
+.button-icon .icon {
+    width: 20px;
+    height: 20px;
+}
+
+/* Cart Button (Add to Cart) */
+.add_to_cart_button {
+    background-color: var(--color-primary);
+    color: #ffffff;
+    border: none;
+    padding: var(--spacing-3) var(--spacing-6);
+    border-radius: var(--radius-md);
+    font-weight: var(--font-weight-semibold);
+    transition: all var(--transition-fast);
+}
+
+.add_to_cart_button:hover {
+    background-color: var(--color-primary-hover);
+    transform: translateY(-2px);
+}
+
+.add_to_cart_button.loading {
+    opacity: 0.7;
+}
+
+.added_to_cart {
+    background-color: var(--color-success) !important;
+}
+
+/* Checkout Button */
+.wc-forward .button,
+.checkout-button {
+    background-color: var(--color-primary);
+    color: #ffffff;
+    padding: var(--spacing-4) var(--spacing-8);
+    font-size: var(--font-size-lg);
+    font-weight: var(--font-weight-bold);
+    border-radius: var(--radius-md);
+    width: 100%;
+}
+
+.wc-forward .button:hover,
+.checkout-button:hover {
+    background-color: var(--color-primary-hover);
+}
+
+/* Update Cart Button */
+.shop_table .button {
+    padding: var(--spacing-2) var(--spacing-4);
+    font-size: var(--font-size-sm);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .button-group {
+        flex-direction: column;
+    }
+
+    .button-group .button {
+        width: 100%;
+    }
+
+    .checkout-button {
+        padding: var(--spacing-3) var(--spacing-6);
+        font-size: var(--font-size-base);
+    }
+}

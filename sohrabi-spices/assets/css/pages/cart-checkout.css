@@ -1,0 +1,517 @@
+/**
+ * Layout CSS - Cart & Checkout (Transaction Pages)
+ *
+ * CRITICAL: These pages must have isolated, focused layouts
+ * No distractions, no full navigation, minimal elements
+ *
+ * @package Sohrabi_Spices
+ * @since 1.0.0
+ */
+
+/* ===================================
+   Transaction Container
+   =================================== */
+
+.woocommerce-transaction-container {
+    max-width: var(--container-cart);
+    margin-inline: auto;
+    padding: var(--spacing-8) var(--spacing-4);
+}
+
+.sohrabi-cart-page .site-header,
+.sohrabi-checkout-page .site-header {
+    display: none;
+}
+
+/* ===================================
+   Cart Page
+   =================================== */
+
+.sohrabi-cart-page {
+    background: var(--color-background);
+}
+
+.cart-page-header {
+    text-align: center;
+    margin-bottom: var(--spacing-8);
+}
+
+.cart-title {
+    font-size: var(--font-size-3xl);
+    font-weight: var(--font-weight-bold);
+    color: var(--color-text);
+    margin-bottom: var(--spacing-2);
+}
+
+.cart-subtitle {
+    font-size: var(--font-size-base);
+    color: var(--color-text-secondary);
+}
+
+/* Cart Table */
+.woocommerce-cart-form {
+    background: var(--color-surface);
+    border-radius: var(--radius-lg);
+    padding: var(--spacing-6);
+    box-shadow: var(--shadow-sm);
+}
+
+.shop_table.cart {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.shop_table.cart thead {
+    border-bottom: 2px solid var(--color-border-light);
+}
+
+.shop_table.cart th {
+    padding: var(--spacing-4);
+    text-align: right;
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+[dir="rtl"] .shop_table.cart th {
+    text-align: right;
+}
+
+.shop_table.cart td {
+    padding: var(--spacing-4);
+    vertical-align: middle;
+    border-bottom: 1px solid var(--color-border-light);
+}
+
+.shop_table.cart tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* Cart Item */
+.cart-item {
+    transition: opacity var(--transition-normal);
+}
+
+.cart-item.is-removing {
+    opacity: 0;
+}
+
+.cart-item.is-updating {
+    opacity: 0.5;
+    pointer-events: none;
+}
+
+.product-thumbnail img {
+    width: 80px;
+    height: 80px;
+    object-fit: cover;
+    border-radius: var(--radius-md);
+}
+
+.product-name a {
+    font-weight: var(--font-weight-medium);
+    color: var(--color-text);
+}
+
+.product-price {
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-text);
+}
+
+/* Quantity in Cart */
+.product-quantity .qty-input {
+    width: 70px;
+}
+
+/* Remove Item Link */
+.remove-product {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    color: var(--color-text-muted);
+    font-size: var(--font-size-lg);
+    border-radius: var(--radius-pill);
+    transition: all var(--transition-fast);
+}
+
+.remove-product:hover {
+    color: var(--color-error);
+    background-color: #ffebee;
+}
+
+/* Cart Actions */
+.cart-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: var(--spacing-6);
+    padding-top: var(--spacing-6);
+    border-top: 1px solid var(--color-border-light);
+}
+
+.coupon-form {
+    display: flex;
+    gap: var(--spacing-3);
+    max-width: 400px;
+}
+
+.coupon-input {
+    flex: 1;
+}
+
+/* Cart Totals */
+.cart-totals {
+    background: var(--color-surface);
+    border-radius: var(--radius-lg);
+    padding: var(--spacing-6);
+    margin-top: var(--spacing-6);
+    box-shadow: var(--shadow-sm);
+}
+
+.cart-totals h3 {
+    font-size: var(--font-size-xl);
+    font-weight: var(--font-weight-bold);
+    margin-bottom: var(--spacing-5);
+    color: var(--color-text);
+}
+
+.cart-total-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: var(--spacing-3) 0;
+    border-bottom: 1px solid var(--color-border-light);
+}
+
+.cart-total-row:last-child {
+    border-bottom: none;
+}
+
+.cart-total-row.order-total {
+    padding-top: var(--spacing-4);
+    margin-top: var(--spacing-4);
+    border-top: 2px solid var(--color-border);
+    border-bottom: none;
+}
+
+.cart-total-row.order-total .amount {
+    font-size: var(--font-size-2xl);
+    font-weight: var(--font-weight-bold);
+    color: var(--color-primary);
+}
+
+.checkout-button {
+    margin-top: var(--spacing-5);
+    width: 100%;
+    padding: var(--spacing-4) var(--spacing-6);
+    font-size: var(--font-size-lg);
+    font-weight: var(--font-weight-bold);
+}
+
+/* Continue Shopping Link */
+.continue-shopping {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--spacing-2);
+    margin-top: var(--spacing-4);
+    color: var(--color-text-secondary);
+    font-size: var(--font-size-sm);
+    transition: color var(--transition-fast);
+}
+
+.continue-shopping:hover {
+    color: var(--color-primary);
+}
+
+/* Empty Cart */
+.empty-cart-message {
+    text-align: center;
+    padding: var(--spacing-12) var(--spacing-4);
+}
+
+.empty-cart-icon {
+    font-size: 64px;
+    margin-bottom: var(--spacing-4);
+    opacity: 0.3;
+}
+
+.empty-cart-message h2 {
+    font-size: var(--font-size-2xl);
+    font-weight: var(--font-weight-bold);
+    margin-bottom: var(--spacing-3);
+    color: var(--color-text);
+}
+
+.empty-cart-message p {
+    font-size: var(--font-size-base);
+    color: var(--color-text-secondary);
+    margin-bottom: var(--spacing-6);
+}
+
+/* ===================================
+   Checkout Page
+   =================================== */
+
+.sohrabi-checkout-page {
+    background: var(--color-background);
+}
+
+.checkout-page-header {
+    text-align: center;
+    margin-bottom: var(--spacing-8);
+}
+
+.checkout-title {
+    font-size: var(--font-size-3xl);
+    font-weight: var(--font-weight-bold);
+    color: var(--color-text);
+    margin-bottom: var(--spacing-2);
+}
+
+.checkout-steps {
+    display: flex;
+    justify-content: center;
+    gap: var(--spacing-6);
+    margin-top: var(--spacing-4);
+}
+
+.checkout-step {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-2);
+    font-size: var(--font-size-sm);
+    color: var(--color-text-secondary);
+}
+
+.checkout-step.active {
+    color: var(--color-primary);
+    font-weight: var(--font-weight-semibold);
+}
+
+.checkout-step-number {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    background: var(--color-border);
+    border-radius: var(--radius-pill);
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-bold);
+}
+
+.checkout-step.active .checkout-step-number {
+    background: var(--color-primary);
+    color: #fff;
+}
+
+/* Checkout Form Layout */
+.woocommerce-checkout {
+    display: grid;
+    grid-template-columns: 1fr 380px;
+    gap: var(--spacing-8);
+}
+
+@media (max-width: 900px) {
+    .woocommerce-checkout {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Billing/Shipping Sections */
+.billing-fields,
+.shipping-fields {
+    background: var(--color-surface);
+    border-radius: var(--radius-lg);
+    padding: var(--spacing-6);
+    margin-bottom: var(--spacing-6);
+    box-shadow: var(--shadow-sm);
+}
+
+.billing-fields h3,
+.shipping-fields h3 {
+    font-size: var(--font-size-xl);
+    font-weight: var(--font-weight-bold);
+    margin-bottom: var(--spacing-5);
+    color: var(--color-text);
+}
+
+/* Order Review Section */
+.order-review {
+    background: var(--color-surface);
+    border-radius: var(--radius-lg);
+    padding: var(--spacing-6);
+    position: sticky;
+    top: 100px;
+    box-shadow: var(--shadow-sm);
+}
+
+.order-review h3 {
+    font-size: var(--font-size-xl);
+    font-weight: var(--font-weight-bold);
+    margin-bottom: var(--spacing-5);
+    color: var(--color-text);
+}
+
+/* Order Items */
+.order-items-table {
+    width: 100%;
+    margin-bottom: var(--spacing-5);
+}
+
+.order-item {
+    display: flex;
+    gap: var(--spacing-3);
+    padding: var(--spacing-3) 0;
+    border-bottom: 1px solid var(--color-border-light);
+}
+
+.order-item-image {
+    width: 60px;
+    height: 60px;
+    border-radius: var(--radius-md);
+    object-fit: cover;
+}
+
+.order-item-details {
+    flex: 1;
+}
+
+.order-item-name {
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-medium);
+    color: var(--color-text);
+    margin-bottom: var(--spacing-1);
+}
+
+.order-item-quantity {
+    font-size: var(--font-size-xs);
+    color: var(--color-text-muted);
+}
+
+.order-item-total {
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-text);
+}
+
+/* Payment Methods */
+.payment-methods {
+    margin-top: var(--spacing-5);
+}
+
+.payment-method {
+    padding: var(--spacing-4);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    margin-bottom: var(--spacing-3);
+    cursor: pointer;
+    transition: all var(--transition-fast);
+}
+
+.payment-method:hover {
+    border-color: var(--color-primary);
+    background-color: var(--color-primary-light);
+}
+
+.payment-method input[type="radio"] {
+    margin-left: var(--spacing-2);
+}
+
+[dir="rtl"] .payment-method input[type="radio"] {
+    margin-left: 0;
+    margin-right: var(--spacing-2);
+}
+
+.payment-label {
+    display: flex;
+    align-items: center;
+    font-weight: var(--font-weight-medium);
+    color: var(--color-text);
+}
+
+.payment-description {
+    margin-top: var(--spacing-2);
+    font-size: var(--font-size-sm);
+    color: var(--color-text-secondary);
+}
+
+/* Place Order Button */
+#place_order {
+    width: 100%;
+    padding: var(--spacing-4) var(--spacing-6);
+    font-size: var(--font-size-lg);
+    font-weight: var(--font-weight-bold);
+    margin-top: var(--spacing-5);
+}
+
+/* Trust Badges in Checkout */
+.checkout-trust-badges {
+    display: flex;
+    justify-content: center;
+    gap: var(--spacing-6);
+    margin-top: var(--spacing-6);
+    padding-top: var(--spacing-6);
+    border-top: 1px solid var(--color-border-light);
+}
+
+.trust-badge-item {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-2);
+    font-size: var(--font-size-xs);
+    color: var(--color-text-secondary);
+}
+
+.trust-badge-icon {
+    font-size: var(--font-size-lg);
+    color: var(--color-success);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .woocommerce-transaction-container {
+        padding: var(--spacing-4) var(--spacing-3);
+    }
+
+    .cart-title,
+    .checkout-title {
+        font-size: var(--font-size-2xl);
+    }
+
+    .woocommerce-cart-form {
+        padding: var(--spacing-4);
+    }
+
+    .shop_table.cart th {
+        display: none;
+    }
+
+    .shop_table.cart td {
+        display: block;
+        padding: var(--spacing-2);
+    }
+
+    .cart-actions {
+        flex-direction: column;
+        gap: var(--spacing-4);
+    }
+
+    .coupon-form {
+        width: 100%;
+        max-width: none;
+    }
+
+    .checkout-steps {
+        display: none;
+    }
+
+    .order-review {
+        position: relative;
+        top: 0;
+    }
+}
